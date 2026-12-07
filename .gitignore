@@ -361,3 +361,28 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Build files
+bin/
+obj/
+.vs/
+
+# Backup files
+*.bak
+*.backup
+
+# Database files
+*.mdf
+*.ldf
+
+# Certificate files
+*.pfx
+*.p12
+*.key
+
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+
+# Product uploads
+InventoryControlSystemWeb/wwwroot/[Ii]mages/product/

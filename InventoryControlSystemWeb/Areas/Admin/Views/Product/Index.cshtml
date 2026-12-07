@@ -14,8 +14,13 @@
 			<div class="col-6">
 			</div>
 			<div class="col-6 text-end">
-				<a asp-controller="Product" asp-action="Upsert" class="btn btn-dark">Create <i class="bi bi-plus-circle"></i></a>
-			</div>
+                                @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                                {
+                                    <a asp-controller="Product" asp-action="Upsert" class="btn btn-dark">
+                                        Create <i class="bi bi-plus-circle"></i>
+                                    </a>
+                                }
+                        </div>
 		</div>
 		<table id="tblData" class="table table-bordered table-striped" style="width:100%">
 			<thead>
@@ -33,5 +38,12 @@
 </div>
 
 @section Scripts {
-	<script src="~/js/product.js"></script>
+    <script>
+        window.productPermissions = {
+            canEdit: @(User.IsInRole("Admin") || User.IsInRole("Manager") ? "true" : "false"),
+            canDelete: @(User.IsInRole("Admin") ? "true" : "false")
+        };
+    </script>
+
+    <script src="~/js/product.js"></script>
 }

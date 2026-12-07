@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 namespace InventoryControlSystemWeb.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    [Authorize(Roles = SD.Role_Admin)]
+    [Authorize]
     public class ProductController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -22,6 +22,7 @@ namespace InventoryControlSystemWeb.Areas.Admin.Controllers
             _unitOfWork = unitOfWork;
             _webHostEnvironment = webHostEnvironment;
         }
+        [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager + "," + SD.Role_Staff + "," + SD.Role_ReadOnly)]
         public IActionResult Index()
         {
             List<Product> objProductList = _unitOfWork.Product.GetAll(includeProperties:"Category").ToList();
@@ -32,6 +33,7 @@ namespace InventoryControlSystemWeb.Areas.Admin.Controllers
             });
             return View(objProductList);
         }
+        [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager)]
         public IActionResult Upsert(int? id)
         {
 
@@ -65,6 +67,7 @@ namespace InventoryControlSystemWeb.Areas.Admin.Controllers
                 return View(productVM);
             }
         }
+        [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Upsert(ProductVM productVM, IFormFile? file)
@@ -166,6 +169,7 @@ namespace InventoryControlSystemWeb.Areas.Admin.Controllers
         //}
 
         #region API CALLS
+        [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager + "," + SD.Role_Staff + "," + SD.Role_ReadOnly)]
         [HttpGet]
         public IActionResult GetAll()
         {
@@ -178,6 +182,7 @@ namespace InventoryControlSystemWeb.Areas.Admin.Controllers
             return Json(new { data = objProductList });
         }
 
+        [Authorize(Roles = SD.Role_Admin)]
         [HttpDelete]
         public IActionResult Delete(int? id)
         {
